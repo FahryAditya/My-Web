@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu ❤️</title>
+    <!-- Import font romantis dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #880e4f;
+            perspective: 1000px;
+        }
+
+        /* Container utama */
+        .container {
+            width: 90%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15);
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Efek Halaman dengan Animasi Smooth */
+        .page {
+            position: absolute;
+            width: 100%;
+            padding: 0 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9) translateY(20px) rotateX(10deg);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0) rotateX(0deg);
+            z-index: 10;
+        }
+
+        /* Animasi masuk yang lebih halus */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotateX(10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        .page.active {
+            animation: slideInUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Typography dengan animasi */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            animation: fadeInScale 0.8s ease-out 0.1s both;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.2rem; }
+        
+        p { 
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.5;
+            animation: fadeInScale 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Input dengan animasi halus */
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 25px;
+            border: 2px solid #f8bbd0;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            text-align: center;
+            outline: none;
+            background: #fffafa;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            animation: fadeInScale 0.8s ease-out 0.3s both;
+        }
+
+        input:focus {
+            border-color: #d81b60;
+            box-shadow: 0 0 20px rgba(216, 27, 96, 0.25);
+            background: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Buttons dengan animasi smooth */
+        .btn {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+            margin: 5px;
+            width: auto;
+            min-width: 120px;
+            animation: fadeInScale 0.8s ease-out 0.4s both;
+        }
+
+        .btn:hover {
+            background-color: #d81b60;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(0.98);
+            box-shadow: 0 3px 12px rgba(216, 27, 96, 0.3);
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: #ff4081;
+            border: 2px solid #ff4081;
+        }
+
+        .btn-outline:hover {
+            background-color: #ff4081;
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        /* Tombol 'Tidak' yang lari dengan smooth */
+        #btnTidak {
+            transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.3s ease,
+                        box-shadow 0.3s ease;
+            z-index: 100;
+        }
+
+        /* Dekorasi Love dengan heartbeat smooth */
+        .heart {
+            color: #ff4081;
+            font-size: 3.5rem;
+            animation: heartbeatSmooth 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 8px rgba(255, 64, 129, 0.3));
+            will-change: transform;
+        }
+
+        @keyframes heartbeatSmooth {
+            0% { 
+                transform: scale(1);
+            }
+            10% { 
+                transform: scale(1.15);
+            }
+            20% { 
+                transform: scale(1);
+            }
+            50% { 
+                transform: scale(1);
+            }
+            60% { 
+                transform: scale(1.15);
+            }
+            70% { 
+                transform: scale(1);
+            }
+            100% { 
+                transform: scale(1);
+            }
+        }
+
+        /* Efek Confetti dengan animasi halus */
+        .confetti {
+            position: fixed;
+            top: -10vh;
+            font-size: 1.5rem;
+            animation: fallSmooth linear forwards;
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+            filter: drop-shadow(0 2px 4px rgba(255, 64, 129, 0.2));
+        }
+
+        @keyframes fallSmooth {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(110vh) translateX(100px) rotate(360deg);
+            }
+        }
+
+        /* Pulse effect untuk text span */
+        span {
+            transition: color 0.3s ease;
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 20px;
+                min-height: 380px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+            
+            .btn {
+                padding: 11px 25px;
+                font-size: 1rem;
+                min-width: 110px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        
+        <!-- PAGE 1: Nama -->
+        <div id="page1" class="page active">
+            <h2>Hai Manis! ✨</h2>
+            <p>Boleh tau nama kamu?</p>
+            <input type="text" id="inputNama" placeholder="Ketik namamu di sini..." autocomplete="off">
+            <button class="btn" onclick="goToPage2()">Lanjut ❤️</button>
+        </div>
+
+        <!-- PAGE 2: Kabar -->
+        <div id="page2" class="page">
+            <h2>Halo, <span id="namaDisplay"></span>!</h2>
+            <p>Bagaimana harimu hari ini?</p>
+            <div class="btn-group">
+                <button class="btn" onclick="goToPage3()">Baik 😊</button>
+                <button class="btn btn-outline" onclick="goToPage3()">Tidak 😔</button>
+            </div>
+        </div>
+
+        <!-- PAGE 3: Tembakan -->
+        <div id="page3" class="page">
+            <div class="heart">❤️</div>
+            <h2>Satu pertanyaan lagi...</h2>
+            <p>Mau ga jadi pacar aku?</p>
+            <div class="btn-group" id="btnGroupPage3">
+                <button class="btn" onclick="goToPage4()">Iya, Mau! 🥰</button>
+                <button class="btn btn-outline" id="btnTidak">Gak 😝</button>
+            </div>
+        </div>
+
+        <!-- PAGE 4: Selesai -->
+        <div id="page4" class="page">
+            <div class="heart" style="font-size: 5rem;">💖</div>
+            <h1>Yeayy!! 🎉</h1>
+            <p>Makasih yaa <span id="namaAkhir"></span> sayang! <br>Hari ini resmi jadi hari jadian kita. <br><em>I Love You!</em> ❤️</p>
+        </div>
+
+    </div>
+
+    <script>
+        let userName = "";
+        let page3Activated = false;
+
+        // Fungsi untuk transisi halaman yang super smooth
+        function switchPage(hideId, showId) {
+            const hideElement = document.getElementById(hideId);
+            const showElement = document.getElementById(showId);
+            
+            hideElement.classList.remove('active');
+            
+            // Sedikit jeda agar CSS transition bekerja maksimal
+            requestAnimationFrame(() => {
+                showElement.classList.add('active');
+            });
+        }
+
+        function goToPage2() {
+            const input = document.getElementById('inputNama').value.trim();
+            if (input === "") {
+                // Efek getar halus
+                const inputEl = document.getElementById('inputNama');
+                inputEl.style.animation = 'none';
+                setTimeout(() => {
+                    inputEl.style.animation = 'shake 0.4s ease-in-out';
+                }, 10);
+                return;
+            }
+            userName = input;
+            document.getElementById('namaDisplay').innerText = userName;
+            document.getElementById('namaAkhir').innerText = userName;
+            switchPage('page1', 'page2');
+        }
+
+        function goToPage3() {
+            switchPage('page2', 'page3');
+            page3Activated = true;
+            
+            // Reset posisi tombol 'Tidak'
+            btnTidak.style.position = '';
+            btnTidak.style.left = '';
+            btnTidak.style.top = '';
+            btnTidak.style.margin = '';
+            isAbsolute = false;
+        }
+
+        function goToPage4() {
+            switchPage('page3', 'page4');
+            page3Activated = false;
+            hujanCinta();
+        }
+
+        // --- Logika Tombol 'Tidak' Lari dengan Smooth ---
+        const btnTidak = document.getElementById('btnTidak');
+        let isAbsolute = false;
+        
+        function lariDong() {
+            if (!page3Activated) return;
+            
+            if (!isAbsolute) {
+                const rect = btnTidak.getBoundingClientRect();
+                btnTidak.style.position = 'fixed';
+                btnTidak.style.left = rect.left + 'px';
+                btnTidak.style.top = rect.top + 'px';
+                btnTidak.style.margin = '0';
+                isAbsolute = true;
+                
+                requestAnimationFrame(() => {
+                    bergerakRandom();
+                });
+            } else {
+                bergerakRandom();
+            }
+        }
+
+        function bergerakRandom() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const btnWidth = btnTidak.offsetWidth;
+            const btnHeight = btnTidak.offsetHeight;
+            const padding = 20;
+            
+            const randomX = Math.max(
+                padding, 
+                Math.floor(Math.random() * (windowWidth - btnWidth - padding))
+            );
+            const randomY = Math.max(
+                padding, 
+                Math.floor(Math.random() * (windowHeight - btnHeight - padding))
+            );
+            
+            btnTidak.style.left = randomX + 'px';
+            btnTidak.style.top = randomY + 'px';
+        }
+
+        // Event listeners dengan smooth handling
+        btnTidak.addEventListener('mouseenter', lariDong);
+        btnTidak.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            lariDong();
+        }, { passive: false });
+
+        // Tambah animasi shake untuk input kosong
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // --- Animasi Hujan Cinta Halus ---
+        function hujanCinta() {
+            const emojis = ['❤️', '💖', '✨', '💕', '🌸', '💗'];
+            const numberOfConfetti = 40;
+
+            for (let i = 0; i < numberOfConfetti; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    const randomX = Math.random() * 100;
+                    confetti.style.left = randomX + 'vw';
+                    
+                    const duration = Math.random() * 2.5 + 2.5;
+                    confetti.style.animationDuration = duration + 's';
+                    confetti.style.fontSize = (Math.random() * 1.8 + 1.2) + 'rem';
+                    
+                    // Offset horizontal yang lebih smooth
+                    confetti.style.setProperty('--horizontal-offset', (Math.random() * 200 - 100) + 'px');
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, duration * 1000);
+
+                }, i * 120);
+            }
+        }
+
+        // Optimize untuk performa
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        goToPage2();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
